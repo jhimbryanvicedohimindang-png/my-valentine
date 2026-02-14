@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        /* --- THE DESIGN (CSS) --- */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Connects to your background.png */
+            background: url('background.png') no-repeat center center fixed;
+            background-size: cover;
+            background-color: #ffc1cc; /* Backup pink if image is missing */
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        #container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 4px solid #ff4d6d;
+            z-index: 10;
+        }
+
+        h1 { color: #ff4d6d; font-size: 2.5rem; }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #333;
+            position: absolute; /* Allows the button to jump anywhere */
+            transition: 0.1s ease-out;
+            left: 55%; /* Starting position */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1>Will you be my Valentine? ❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        /* --- THE MAGIC (JavaScript) --- */
+        const noBtn = document.getElementById("noBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const container = document.getElementById("container");
+
+        // MOVE THE 'NO' BUTTON WHEN MOUSE IS NEAR
+        document.addEventListener("mousemove", (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+
+            const btnRect = noBtn.getBoundingClientRect();
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+
+            // Calculate distance between mouse and button
+            const distance = Math.sqrt(Math.pow(x - btnCenterX, 2) + Math.pow(y - btnCenterY, 2));
+
+            // If mouse gets within 150 pixels, the button jumps!
+            if (distance < 150) {
+                const newX = Math.random() * (window.innerWidth - btnRect.width);
+                const newY = Math.random() * (window.innerHeight - btnRect.height);
+
+                noBtn.style.left = `${newX}px`;
+                noBtn.style.top = `${newY}px`;
+            }
+        });
+
+        // HANDLE THE 'YES' CLICK
+        yesBtn.addEventListener("click", () => {
+            container.innerHTML = `
+                <h1 style="color: #ff4d6d;">I knew you'd say YES! 🥰❤️</h1>
+                <p style="font-size: 4rem;">🌹🌹🌹</p>
+                <p>See you on our date!</p>
+            `;
+            document.body.style.background = "#ffb3c1";
+        });
+    </script>
+</body>
+</html>
